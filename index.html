@@ -112,6 +112,10 @@
   .event-card.job .event-header{background:linear-gradient(135deg,#92400e,#b45309);}
   .event-card.harvest{border:2px solid #ca8a04;grid-column:1/-1;scroll-margin-top:140px;}
   .event-card.harvest .event-header{background:linear-gradient(135deg,#7c2d12,#ca8a04);}
+  .event-card.christmas{border:2px solid #b91c1c;grid-column:1/-1;scroll-margin-top:140px;}
+  .event-card.christmas .event-header{background:linear-gradient(135deg,#7f1d1d,#b91c1c);}
+  .event-card.christmas.carols{border-color:#166534;}
+  .event-card.christmas.carols .event-header{background:linear-gradient(135deg,#14532d,#16a34a);}
   .job-badge{display:inline-block;margin-top:8px;background:rgba(255,255,255,.2);border-radius:4px;padding:3px 10px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:white;}
   .event-date{background:rgba(255,255,255,.2);border-radius:6px;padding:8px 14px;text-align:center;color:white;min-width:56px;}
   .event-month{font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;font-weight:700;}
@@ -378,6 +382,27 @@
           </div>
         </div>
       </div>
+      <div class="event-card christmas" id="breakfast-in-bethlehem" data-hide-after="2026-12-05T11:30">
+        <div class="event-header"><div class="event-date"><div class="event-month">Dec</div><div class="event-day">5</div></div><div class="event-header-text"><h3>&#11088; Breakfast in Bethlehem</h3><span>Saturday, December 5 &middot; 10:00&ndash;11:30 AM</span><div class="featured-badge">Whole Family Welcome</div></div></div>
+        <div class="event-body">
+          <p>Bring the whole family for a morning celebrating the birth of Jesus. Grandparents, parents, and children can enjoy crafts, games, special treats, and a photo station together.</p>
+          <div class="event-details">
+            <span class="event-detail-tag">&#128336; 10:00&ndash;11:30 AM</span>
+            <span class="event-detail-tag green">&#127912; Crafts, Games &amp; Treats</span>
+            <span class="event-detail-tag">&#128247; Photo Station</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card christmas carols" id="christmas-caroling" data-hide-after="2026-12-20T18:00">
+        <div class="event-header"><div class="event-date"><div class="event-month">Dec</div><div class="event-day">20</div></div><div class="event-header-text"><h3>&#127926; All-Church Christmas Caroling</h3><span>Sunday, December 20 &middot; 4:00&ndash;6:00 PM</span><div class="featured-badge">Everyone Welcome</div></div></div>
+        <div class="event-body">
+          <p>Join us for an afternoon of singing Christmas carols together. After caroling, we&rsquo;ll gather for dinner at a local restaurant.</p>
+          <div class="event-details">
+            <span class="event-detail-tag">&#128336; 4:00&ndash;6:00 PM</span>
+            <span class="event-detail-tag green">&#127860; Dinner Afterward</span>
+          </div>
+        </div>
+      </div>
       <div class="event-card job">
         <div class="event-header">
           <div class="event-date" style="background:rgba(255,255,255,.2);"><div class="event-month" style="font-size:.6rem;">NOW</div><div class="event-day" style="font-size:1rem;line-height:1.2;">HIRING</div></div>
@@ -637,7 +662,7 @@ var TICKER_TIMEZONE = 'America/New_York';
      link         "Learn More" URL — a page (vbs.html), a section (#services), or a full https:// address
      location     Optional, shown after the time
      colors       [main, accent] — main is also used for text, so keep it dark enough to read on white
-     art          Built-in illustration: 'bible', 'worship', 'youth', 'students', 'psalms', 'evening', 'harvest', 'star'
+     art          Built-in illustration: 'bible', 'worship', 'youth', 'students', 'psalms', 'evening', 'harvest', 'carols', 'star'
      image        OR a picture/logo file instead of art, e.g. 'true-north-logo.png'
      imageFit     'cover' (photos, default) or 'contain' (logos)
 
@@ -713,6 +738,24 @@ var EVENTS = [
     art: 'harvest'
   },
   {
+    title: 'Breakfast in Bethlehem',
+    start: '2026-12-05T10:00',
+    end: '2026-12-05T11:30',
+    description: 'A family morning celebrating the birth of Jesus, with crafts, games, special treats &amp; a photo station.',
+    link: '#breakfast-in-bethlehem',
+    colors: ['#7f1d1d', '#c9a84c'],
+    art: 'star'
+  },
+  {
+    title: 'All-Church Christmas Caroling',
+    start: '2026-12-20T16:00',
+    end: '2026-12-20T18:00',
+    description: 'An afternoon of singing Christmas carols together, followed by dinner at a local restaurant.',
+    link: '#christmas-caroling',
+    colors: ['#14532d', '#16a34a'],
+    art: 'carols'
+  },
+  {
     title: 'True North VBS 2026',
     start: '2026-06-08T18:00',
     end: '2026-06-12T20:30',
@@ -746,7 +789,8 @@ var EVENTS = [
     psalms: '<path d="M36 70c-8-20-6-44 6-60M84 70c8-20 6-44-6-60" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M42 10c10 6 26 6 36 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M32 70h56" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M50 14v56M60 15v55M70 14v56" stroke="#fff" stroke-width="2" opacity=".85"/><path d="M42 40c6-4 30-4 36 0" fill="rgba(255,255,255,.12)" stroke="none"/>',
     evening: '<path d="M70 10a30 30 0 1 0 28 40A24 24 0 0 1 70 10z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M26 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM100 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM20 56l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#fff"/>',
     harvest: '<path d="M60 22c-3-8-1-14 5-17" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M64 14c8-6 18-4 22 2-8 4-16 3-22-2z" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="60" cy="48" rx="38" ry="26" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3"/><path d="M60 22c-12 0-18 12-18 26s6 26 18 26M60 22c12 0 18 12 18 26s-6 26-18 26" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M14 76c6-8 12-8 16-2M106 76c-6-8-12-8-16-2" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>',
-    star: '<path d="M60 6l14 30 32 4-24 22 6 32-28-16-28 16 6-32L14 40l32-4z" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'
+    carols: '<path d="M44 62V20l48-10v42" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 30l48-10" stroke="#fff" stroke-width="3.5"/><ellipse cx="36" cy="62" rx="10" ry="7.5" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="3"/><ellipse cx="84" cy="52" rx="10" ry="7.5" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="3"/><path d="M14 22l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM106 66l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#fff" opacity=".8"/>',
+    star: '<path transform="translate(60 40) scale(.78) translate(-60 -52)" d="M60 6l14 30 32 4-24 22 6 32-28-16-28 16 6-32L14 40l32-4z" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="3.8" stroke-linejoin="round"/>'
   };
 
   /* ---------- Eastern-time helpers ---------- */
