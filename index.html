@@ -116,6 +116,8 @@
   .event-card.christmas .event-header{background:linear-gradient(135deg,#7f1d1d,#b91c1c);}
   .event-card.christmas.carols{border-color:#166534;}
   .event-card.christmas.carols .event-header{background:linear-gradient(135deg,#14532d,#16a34a);}
+  .event-card.christmas.candlelight{border-color:#a16207;}
+  .event-card.christmas.candlelight .event-header{background:linear-gradient(135deg,#1e1b4b,#a16207);}
   .job-badge{display:inline-block;margin-top:8px;background:rgba(255,255,255,.2);border-radius:4px;padding:3px 10px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:white;}
   .event-date{background:rgba(255,255,255,.2);border-radius:6px;padding:8px 14px;text-align:center;color:white;min-width:56px;}
   .event-month{font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;font-weight:700;}
@@ -400,6 +402,17 @@
           <div class="event-details">
             <span class="event-detail-tag">&#128336; 4:00&ndash;6:00 PM</span>
             <span class="event-detail-tag green">&#127860; Dinner Afterward</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card christmas candlelight" id="christmas-eve-candlelight" data-hide-after="2026-12-24T18:40">
+        <div class="event-header"><div class="event-date"><div class="event-month">Dec</div><div class="event-day">24</div></div><div class="event-header-text"><h3>&#128367;&#65039; Christmas Eve Candlelight Service</h3><span>Thursday, December 24 &middot; 6:00 PM</span><div class="featured-badge">Everyone Welcome</div></div></div>
+        <div class="event-body">
+          <p>Join us on Christmas Eve for a candlelight service as we celebrate the birth of our Savior, Jesus Christ. The service lasts about 40 minutes, so families still have time to spend Christmas Eve together at home.</p>
+          <div class="event-details">
+            <span class="event-detail-tag">&#128336; 6:00 PM &middot; About 40 minutes</span>
+            <span class="event-detail-tag">&#128205; 1620 Buck Creek Lane, Springfield, OH 45502</span>
+            <span class="event-detail-tag green">&#128367;&#65039; Candlelight Service</span>
           </div>
         </div>
       </div>
@@ -756,6 +769,14 @@ var EVENTS = [
     art: 'carols'
   },
   {
+    title: 'Christmas Eve Candlelight Service',
+    start: '2026-12-24T18:00',
+    description: 'A candlelight service at the church celebrating the birth of our Savior. About 40 minutes, so families still have time together at home.',
+    link: '#christmas-eve-candlelight',
+    colors: ['#1e1b4b', '#a16207'],
+    art: 'candle'
+  },
+  {
     title: 'True North VBS 2026',
     start: '2026-06-08T18:00',
     end: '2026-06-12T20:30',
@@ -790,6 +811,7 @@ var EVENTS = [
     evening: '<path d="M70 10a30 30 0 1 0 28 40A24 24 0 0 1 70 10z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M26 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM100 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM20 56l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#fff"/>',
     harvest: '<path d="M60 22c-3-8-1-14 5-17" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M64 14c8-6 18-4 22 2-8 4-16 3-22-2z" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="60" cy="48" rx="38" ry="26" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3"/><path d="M60 22c-12 0-18 12-18 26s6 26 18 26M60 22c12 0 18 12 18 26s-6 26-18 26" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M14 76c6-8 12-8 16-2M106 76c-6-8-12-8-16-2" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>',
     carols: '<path d="M44 62V20l48-10v42" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 30l48-10" stroke="#fff" stroke-width="3.5"/><ellipse cx="36" cy="62" rx="10" ry="7.5" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="3"/><ellipse cx="84" cy="52" rx="10" ry="7.5" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="3"/><path d="M14 22l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM106 66l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#fff" opacity=".8"/>',
+    candle: '<path d="M60 8c-7 9-8 15-8 19a8 8 0 0 0 16 0c0-4-1-10-8-19z" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M60 35v5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="48" y="40" width="24" height="30" rx="3" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3"/><path d="M36 74h48" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>',
     star: '<path transform="translate(60 40) scale(.78) translate(-60 -52)" d="M60 6l14 30 32 4-24 22 6 32-28-16-28 16 6-32L14 40l32-4z" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="3.8" stroke-linejoin="round"/>'
   };
 
