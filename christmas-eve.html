@@ -28,6 +28,27 @@
   .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 6vw 80px;overflow:hidden;background:var(--night);}
   .hero-media{position:absolute;inset:0;background:url('christmas-eve-hero.jpg') 30% 30%/cover no-repeat;}
   .hero-media::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,26,51,.92) 0%,rgba(8,26,51,.7) 28%,rgba(8,26,51,0) 50%),linear-gradient(to bottom,rgba(8,26,51,0) 70%,var(--night) 100%);}
+
+  /* Twinkling star overlay (positioned over the painted star by script) */
+  .star-twinkle{position:absolute;left:50%;top:16%;width:calc(380px * var(--s,1));height:calc(380px * var(--s,1));transform:translate(-50%,-50%);pointer-events:none;z-index:1;mix-blend-mode:screen;}
+  .star-twinkle span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);}
+  .star-twinkle .glow{width:46%;height:46%;border-radius:50%;background:radial-gradient(circle,rgba(255,244,214,.95) 0%,rgba(255,214,130,.55) 22%,rgba(242,196,107,.18) 48%,transparent 70%);animation:starPulse 3.2s ease-in-out infinite;}
+  .star-twinkle .ray{background:linear-gradient(90deg,transparent,rgba(255,240,200,.9) 45%,#fff 50%,rgba(255,240,200,.9) 55%,transparent);border-radius:50%;}
+  .star-twinkle .ray.h{width:100%;height:2.2%;animation:rayFlash 3.2s ease-in-out infinite;}
+  .star-twinkle .ray.v{width:2.2%;height:100%;background:linear-gradient(180deg,transparent,rgba(255,240,200,.9) 45%,#fff 50%,rgba(255,240,200,.9) 55%,transparent);animation:rayFlash 3.2s ease-in-out infinite .2s;}
+  .star-twinkle .ray.d1,.star-twinkle .ray.d2{width:52%;height:1.4%;opacity:.0;animation:rayDiag 3.2s ease-in-out infinite 1.1s;}
+  .star-twinkle .ray.d1{transform:translate(-50%,-50%) rotate(45deg);}
+  .star-twinkle .ray.d2{transform:translate(-50%,-50%) rotate(-45deg);}
+  .star-twinkle .core{width:9%;height:9%;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,250,235,.9) 35%,transparent 70%);animation:coreTwinkle 1.6s ease-in-out infinite;}
+  @keyframes starPulse{0%,100%{opacity:.4;transform:translate(-50%,-50%) scale(.8);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.25);}}
+  @keyframes rayFlash{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.82);}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.08);}}
+  @keyframes rayDiag{0%,100%{opacity:0;}50%{opacity:.7;}}
+  @keyframes coreTwinkle{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(.85);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.25);}}
+  .star-twinkle .ray.d1{animation-name:rayDiag1;}
+  .star-twinkle .ray.d2{animation-name:rayDiag2;}
+  @keyframes rayDiag1{0%,100%{opacity:0;transform:translate(-50%,-50%) rotate(45deg) scale(.6);}50%{opacity:.85;transform:translate(-50%,-50%) rotate(45deg) scale(1);}}
+  @keyframes rayDiag2{0%,100%{opacity:0;transform:translate(-50%,-50%) rotate(-45deg) scale(.6);}50%{opacity:.85;transform:translate(-50%,-50%) rotate(-45deg) scale(1);}}
+  @media(prefers-reduced-motion:reduce){.star-twinkle span{animation:none!important;}.star-twinkle .ray.d1,.star-twinkle .ray.d2{opacity:0;}}
   .hero-content{position:relative;z-index:2;max-width:540px;text-align:left;}
   .hero-eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--glow);font-weight:700;margin-bottom:16px;}
   .hero h1{font-family:'Cinzel',serif;font-size:clamp(2.3rem,4.6vw,4rem);color:var(--white);font-weight:700;line-height:1.08;margin-bottom:18px;letter-spacing:.03em;text-shadow:0 4px 28px rgba(0,0,0,.5);}
@@ -140,7 +161,9 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-media" role="img" aria-label="Watercolor of a bright star shining over the stable in Bethlehem"></div>
+  <div class="hero-media" role="img" aria-label="Watercolor of a bright star shining over the stable in Bethlehem">
+    <div class="star-twinkle" aria-hidden="true"><span class="glow"></span><span class="ray d1"></span><span class="ray d2"></span><span class="ray h"></span><span class="ray v"></span><span class="core"></span></div>
+  </div>
   <div class="hero-content">
     <div class="hero-eyebrow">Springfield Church of Christ &middot; Christmas 2026</div>
     <h1>Christmas Eve<br><span>Candlelight Service</span></h1>
@@ -312,6 +335,29 @@
     <div class="footer-bottom">&copy; 2026 Springfield Church of Christ &middot; 1620 Buck Creek Lane, Springfield, OH 45502 &middot; 937-322-7207</div>
   </div>
 </footer>
+
+<script>
+/* Keep the twinkle centered on the painted star, whatever the screen size */
+(function () {
+  var media = document.querySelector('.hero-media');
+  var star = media && media.querySelector('.star-twinkle');
+  if (!star) return;
+  var IMG_W = 2172, IMG_H = 724, STAR_X = 0.5015, STAR_Y = 0.163;
+  function place() {
+    var w = media.clientWidth, h = media.clientHeight;
+    if (!w || !h) return;
+    var scale = Math.max(w / IMG_W, h / IMG_H);
+    var rw = IMG_W * scale, rh = IMG_H * scale;
+    var pos = getComputedStyle(media).backgroundPosition.split(' ');
+    var px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1]) / 100;
+    star.style.left = ((w - rw) * px + STAR_X * rw) + 'px';
+    star.style.top = ((h - rh) * py + STAR_Y * rh) + 'px';
+    star.style.setProperty('--s', scale.toFixed(3));
+  }
+  place();
+  if ('ResizeObserver' in window) new ResizeObserver(place).observe(media); else window.addEventListener('resize', place);
+})();
+</script>
 
 </body>
 </html>
