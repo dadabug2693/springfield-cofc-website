@@ -236,6 +236,7 @@
      To remove for good: delete every block marked CHRISTMAS GARLAND and the two xmas-garland-*.webp files. */
   .hero-garland{position:absolute;left:0;right:0;top:var(--xmas-top,120px);z-index:1;pointer-events:none;line-height:0;display:none;}
   .hero.xmas .hero-garland{display:block;}
+  .hero.xmas .hero-logo{visibility:hidden;} /* logo hidden while the garland is up (keeps its space so the text stays clear of the greenery) */
   .hero-garland img{display:block;width:100%;height:auto;user-select:none;}
   /* desktop swag dips ~19.4% of the hero width below its top; start the hero text below that dip (logo nests in it) */
   @media(min-width:769px){.hero.xmas{padding-top:max(150px,calc(var(--xmas-top,120px) + 19.4vw - 116px));}}
