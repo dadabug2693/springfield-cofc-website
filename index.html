@@ -131,8 +131,6 @@
   .event-details{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}
   .event-detail-tag{background:var(--gray-light);border-radius:4px;padding:5px 12px;font-size:.8rem;color:var(--gray-dark);font-weight:600;}
   .event-detail-tag.green{background:rgba(58,156,78,.12);color:#1a6e2e;}
-  .event-more-link{display:inline-block;margin-top:18px;color:var(--purple);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid rgba(91,45,142,.35);padding-bottom:2px;transition:border-color .2s,color .2s;}
-  .event-more-link:hover{color:var(--purple-dark);border-color:var(--purple);}
   .contact-section{background:var(--white);}
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
   .contact-info-block{display:flex;flex-direction:column;gap:28px;}
@@ -232,16 +230,17 @@
   .tk-empty{color:var(--gray-mid);font-size:1rem;padding:24px 0;}
   @media(max-width:600px){.ticker-section{padding:64px 16px 48px;} .tk-art{height:128px;} .tk-body{padding:18px 18px 20px;}}
   /* ===== CHRISTMAS SWAGS (seasonal) =====
-     Evergreen garland draped across the top of the hero. The script at the bottom of the page only turns it on
-     from Nov 25 through Jan 6, so it disappears on its own after the season. Add ?xmas=1 / ?xmas=0
-     to the URL to force it on or off. To remove for good, delete every block marked CHRISTMAS SWAGS. */
-  .xmas-swag{position:absolute;left:0;right:0;top:72px;height:140px;z-index:3;pointer-events:none;display:none;}
+     Real evergreen garland draped across the top of the hero (images xmas-garland.webp, xmas-bow.webp).
+     The script at the bottom of the page only turns it on from Nov 25 through Jan 6, so it disappears
+     on its own after the season. Add ?xmas=1 / ?xmas=0 to the URL to force it on or off.
+     To remove for good, delete every block marked CHRISTMAS SWAGS and the two images. */
+  .xmas-swag{position:absolute;left:0;right:0;top:72px;height:170px;z-index:3;pointer-events:none;display:none;overflow:hidden;}
   .hero.xmas .xmas-swag{display:block;}
-  .xmas-swag svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(10,0,25,.55));}
-  .xmas-swag .lt{animation:xmasTwinkle 2.6s ease-in-out infinite;}
-  @keyframes xmasTwinkle{0%,100%{opacity:1;}50%{opacity:.35;}}
-  @media(max-width:700px){.hero.xmas{padding-top:220px;}}
-  @media(prefers-reduced-motion:reduce){.xmas-swag .lt{animation:none;}}
+  .hero.xmas .hero-content{margin-top:64px;}
+  .xmas-swag img{position:absolute;display:block;user-select:none;}
+  .xmas-swag .xg{filter:drop-shadow(0 8px 10px rgba(8,0,20,.55)) brightness(.92) saturate(.95);}
+  .xmas-swag .xb{filter:drop-shadow(0 6px 8px rgba(8,0,20,.6));z-index:2;}
+  @media(max-width:700px){.hero.xmas .hero-content{margin-top:0;}}
   /* ===== end CHRISTMAS SWAGS ===== */
 </style>
 </head>
@@ -429,7 +428,6 @@
             <span class="event-detail-tag">&#128205; 1620 Buck Creek Lane, Springfield, OH 45502</span>
             <span class="event-detail-tag green">&#128367;&#65039; Candlelight Service</span>
           </div>
-          <a href="christmas-eve.html" class="event-more-link">Service details &amp; map &rarr;</a>
         </div>
       </div>
       <div class="event-card job">
@@ -788,7 +786,7 @@ var EVENTS = [
     title: 'Christmas Eve Candlelight Service',
     start: '2026-12-24T18:00',
     description: 'A candlelight service at the church celebrating the birth of our Savior. About 40 minutes, so families still have time together at home.',
-    link: 'christmas-eve.html',
+    link: '#christmas-eve-candlelight',
     colors: ['#1e1b4b', '#a16207'],
     art: 'candle',
     image: 'christmas-eve-nativity.jpg'
@@ -1161,7 +1159,7 @@ var EVENTS = [
 })();
 </script>
 
-<!-- ===== CHRISTMAS SWAGS (seasonal): draws the hero garland Nov 25 - Jan 6 only ===== -->
+<!-- ===== CHRISTMAS SWAGS (seasonal): hangs the hero garland Nov 25 - Jan 6 only ===== -->
 <script>
 (function(){
   var hero=document.getElementById('home'), box=document.getElementById('xmas-swag');
@@ -1171,67 +1169,27 @@ var EVENTS = [
   var inSeason=(m===10&&day>=25)||m===11||(m===0&&day<=6);
   if(q==='0'||(q!=='1'&&!inSeason)) return;
   hero.classList.add('xmas');
-  var NS='http://www.w3.org/2000/svg', lastW=0;
-  function rnd(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
-  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
-  function draw(){
+  var lastW=0, RATIO=552/1000;
+  function img(src,cls,css){var i=new Image();i.src=src;i.alt='';i.className=cls;i.decoding='async';for(var k in css)i.style[k]=css[k];return i;}
+  function hang(){
     var strip=document.querySelector('.prayer-cta-strip');
-    var top=72+(strip?strip.offsetHeight:0)-6;
+    var top=72+(strip?strip.offsetHeight:0);
     box.style.top=top+'px';
-    var W=box.clientWidth; if(!W||W===lastW) return; lastW=W;
-    var small=W<700, n=small?2:4, sag=small?40:52, H=140, y0=small?22:28;
-    var R=rnd(20261225), seg=W/n;
-    var greens=['#0e2616','#143520','#1b4628','#225631','#2b673a','#3a7c46'];
-    var paths=greens.map(function(){return '';});
-    var lights=[], berries=[], bases=[];
+    var W=box.clientWidth, small=W<700;
+    hero.style.paddingTop=small?(top+72)+'px':'';
+    if(!W||W===lastW) return; lastW=W;
+    var n=small?2:(W<1100?3:4), seg=W/n;
+    var gw=seg*1.22, gh=gw*RATIO*(small?.7:.6), bw=small?64:84;
+    box.innerHTML='';
     for(var i=0;i<n;i++){
-      var x0=i*seg-6, x1=(i+1)*seg+6, cx=(x0+x1)/2, cy=y0+2*sag;
-      var steps=Math.round(seg/2.2);
-      bases.push('M'+x0+' '+y0+'Q'+cx+' '+cy+' '+x1+' '+y0);
-      for(var s=0;s<=steps;s++){
-        var t=s/steps, it=1-t;
-        var px=it*it*x0+2*it*t*cx+t*t*x1, py=it*it*y0+2*it*t*cy+t*t*y0;
-        var tx=2*it*(cx-x0)+2*t*(x1-cx), ty=2*it*(cy-y0)+2*t*(y0-cy), tl=Math.sqrt(tx*tx+ty*ty);
-        tx/=tl; ty/=tl; var nx=-ty, ny=tx;
-        var thick=(small?9:12)*(0.65+0.55*Math.sin(Math.PI*t));
-        for(var k=0;k<9;k++){
-          var off=(R()*2-1)*thick, bx=px+nx*off, by=py+ny*off;
-          var ang=Math.atan2(ty,tx)+(R()*2-1)*1.3+(R()<.5?0:Math.PI), len=5+R()*(small?6:8);
-          var ex=bx+Math.cos(ang)*len, ey=by+Math.sin(ang)*len;
-          var c=Math.min(greens.length-1,Math.max(0,Math.floor(((off/thick)+1)/2*greens.length*0.8+R()*2)));
-          paths[c]+='M'+bx.toFixed(1)+' '+by.toFixed(1)+'L'+ex.toFixed(1)+' '+ey.toFixed(1);
-        }
-        if(s%Math.round(18/2.2*(small?2:2.4))===8) lights.push([px+nx*(R()*2-1)*thick*.6,py+ny*(R()*2-1)*thick*.6]);
-        if(s%Math.round(70/2.2)===20) berries.push([px+nx*thick*.3,py+ny*thick*.3]);
-      }
+      box.appendChild(img('xmas-garland.webp','xg',{left:(i*seg+seg/2-gw/2)+'px',top:(small?-12:-18)+'px',width:gw+'px',height:gh+'px'}));
     }
-    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true',focusable:'false'});
-    var defs=el('defs',{});
-    defs.innerHTML='<radialGradient id="xmasGlow"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#ffd77a" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>'+
-      '<linearGradient id="xmasRib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8333b"/><stop offset="1" stop-color="#8e141c"/></linearGradient>';
-    svg.appendChild(defs);
-    bases.forEach(function(d){svg.appendChild(el('path',{d:d,stroke:'#0c2213','stroke-width':small?13:17,'stroke-linecap':'round',fill:'none'}));});
-    paths.forEach(function(p,i){svg.appendChild(el('path',{d:p,stroke:greens[i],'stroke-width':small?1.7:2,'stroke-linecap':'round',fill:'none'}));});
-    berries.forEach(function(b){[[0,0],[4,2],[1,5]].forEach(function(o){svg.appendChild(el('circle',{cx:b[0]+o[0],cy:b[1]+o[1],r:2.6,fill:'#c3262f',stroke:'#6e0e14','stroke-width':.6}));});});
-    lights.forEach(function(l){
-      var g=el('g',{'class':'lt',style:'animation-delay:'+(-R()*2.6).toFixed(2)+'s;animation-duration:'+(2+R()*1.6).toFixed(2)+'s'});
-      g.appendChild(el('circle',{cx:l[0],cy:l[1],r:7,fill:'url(#xmasGlow)'}));
-      g.appendChild(el('circle',{cx:l[0],cy:l[1],r:1.8,fill:'#fffbe9'}));
-      svg.appendChild(g);
-    });
-    var bs=small?.75:.95;
     for(var j=1;j<n;j++){
-      var bow=el('g',{transform:'translate('+(j*seg).toFixed(1)+' '+(y0-2)+') scale('+bs+')'});
-      bow.innerHTML='<path d="M-3 4 L-15 40 L-9 36 L-5 43 L2 6Z M3 4 L15 40 L9 36 L5 43 L-2 6Z" fill="url(#xmasRib)" stroke="#c9a84c" stroke-width=".8"/>'+
-        '<path d="M0 0 C-8 -20 -36 -19 -34 -3 C-32 11 -12 7 0 0Z M0 0 C8 -20 36 -19 34 -3 C32 11 12 7 0 0Z" fill="url(#xmasRib)" stroke="#c9a84c" stroke-width=".9"/>'+
-        '<path d="M-4 -2 C-12 -10 -24 -11 -26 -4 M4 -2 C12 -10 24 -11 26 -4" stroke="#6e0e14" stroke-width="1.2" fill="none" opacity=".55"/>'+
-        '<ellipse cx="0" cy="0" rx="6.5" ry="7.5" fill="#b11f28" stroke="#c9a84c" stroke-width="1.1"/>';
-      svg.appendChild(bow);
+      box.appendChild(img('xmas-bow.webp','xb',{left:(j*seg-bw/2)+'px',top:(small?-8:-12)+'px',width:bw+'px'}));
     }
-    box.innerHTML=''; box.appendChild(svg);
   }
-  draw();
-  var tm; window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(draw,150);});
+  hang();
+  var tm; window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(hang,150);});
 })();
 </script>
 <!-- ===== end CHRISTMAS SWAGS ===== -->
